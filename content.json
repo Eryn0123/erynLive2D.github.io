@@ -28,7 +28,7 @@
   },
   "event": {
     "_설명": "첫 화면 할인 행사 배너. 실제 견적에서 차감되는 금액은 baseOptions.plans의 eventDiscount에서 수정합니다.",
-    "enabled": true,
+    "enabled": false,
     "title": "2026년 리깅 이벤트",
     "badge": "협업 할인 중복 가능",
     "description": "Live2D LD 전신 Full Body 리깅 10만원 할인",
@@ -39,7 +39,7 @@
   "slots": {
     "_설명": "첫 화면 안내사항과 오른쪽 작업 슬롯. type은 empty(빈 슬롯), fullm(예약 완료)로 적습니다.",
     "enabled": true,
-    "notice": "현재 예약 가능한 12월 작업부터 3개월치 일정을 안내해드리며, 그 이후 작업도 문의가능합니다.",
+    "notice": "현재 예약 가능한 1월 작업부터 3개월치 일정을 안내해드리며, 그 이후 작업도 문의가능합니다.",
     "slotNotices": [
       "PSD 파일을 첨부해주시면 빠른 견적 확인이 가능하며, 해당 신청을 우선으로 진행합니다.",
       "작업자의 사전 동의 없이 파일을 역복원하거나 추출, 2차 수정 및 유포하는 행위는 일절 허용하지 않습니다.",
@@ -48,7 +48,7 @@
     ],
     "months": [
       {
-        "month": "2026-12",
+        "month": "2027-01",
         "status": "available",
         "slots": [
           {
@@ -56,13 +56,13 @@
             "label": "예약 완료"
           },
           {
-            "type": "empty",
+            "type": "fullm",
             "label": "빈 슬롯"
           }
         ]
       },
       {
-        "month": "2027-01",
+        "month": "2027-02",
         "status": "available",
         "slots": [
           {
@@ -76,7 +76,7 @@
         ]
       },
       {
-        "month": "2027-02",
+        "month": "2027-03",
         "status": "available",
         "slots": [
           {
