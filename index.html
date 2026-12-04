@@ -768,6 +768,61 @@ section{padding:var(--section-gap) 0;}
   background:var(--lav);display:flex;align-items:center;justify-content:center;overflow:hidden;
 }
 .showcase-video-wrap iframe{width:100%;height:100%;border:none;}
+/* Showcase: branded preview instead of YouTube's red pre-play badge.
+   The actual YouTube player is inserted only after a visitor clicks. */
+.showcase-preview{
+  position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;
+  display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;
+  cursor:pointer;overflow:hidden;background:linear-gradient(135deg,#e4dff7,#c5c5e9);
+  color:#fff;isolation:isolate;
+}
+.showcase-preview-image{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  transition:transform .55s cubic-bezier(.22,1,.36,1),filter .4s;
+}
+.showcase-preview::before{
+  content:'';position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(180deg,rgba(39,31,74,.09),rgba(39,31,74,.18));
+}
+.showcase-preview-play{
+  position:absolute;z-index:2;left:50%;bottom:15%;
+  transform:translateX(-50%);display:grid;place-items:center;
+  width:78px;height:78px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.85);
+  background:rgba(246,242,255,.9);color:#7561ba;
+  box-shadow:0 10px 36px rgba(44,29,96,.22),0 0 0 8px rgba(255,255,255,.14);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  transition:transform .3s ease,background .25s,box-shadow .3s;
+}
+.showcase-preview-play svg{width:27px;height:27px;margin-left:4px;fill:currentColor;display:block;}
+.showcase-preview-hint{
+  position:absolute;z-index:2;left:50%;bottom:5%;transform:translateX(-50%);
+  white-space:nowrap;padding:6px 12px;border-radius:99px;
+  background:rgba(46,36,81,.54);color:white;
+  font:700 10px/1.4 'Outfit','Paperozi',sans-serif;letter-spacing:1.35px;
+  text-shadow:0 1px 4px rgba(33,25,67,.3);
+}
+.showcase-preview:hover .showcase-preview-image{transform:scale(1.035);filter:saturate(1.08);}
+.showcase-preview:hover .showcase-preview-play,
+.showcase-preview:focus-visible .showcase-preview-play{
+  transform:translateX(-50%) scale(1.08);background:#fff;box-shadow:0 15px 40px rgba(44,29,96,.30),0 0 0 9px rgba(255,255,255,.2);
+}
+.showcase-video-wrap.is-playing .showcase-preview,
+.showcase-video-wrap.is-playing .showcase-overlay{display:none;}
+.showcase-video-wrap .showcase-live-player{
+  position:absolute;inset:0;z-index:3;width:100%;height:100%;border:0;background:#191525;
+}
+@media(max-width:600px){
+  /* Keep the face unobstructed while leaving the bottom control finger-friendly. */
+  .showcase-preview-play{width:54px;height:54px;bottom:11%;}
+  /* On small screens omit the extra label so it never overlaps the artwork. */
+  .showcase-preview-hint{display:none;}
+  .showcase-preview-play svg{width:21px;height:21px;}
+  .showcase-preview-hint{font-size:9px;letter-spacing:.75px;}
+}
+@media(prefers-reduced-motion:reduce){
+  .showcase-preview-image,.showcase-preview-play{transition:none!important;}
+}
 .showcase-overlay{
   position:absolute;left:0;top:0;bottom:0;width:38%;
   background:linear-gradient(to right,rgba(210,206,252,0.90),transparent);
@@ -4271,18 +4326,34 @@ function renderSlots() {
   if (footer) footer.textContent = s.notice || '';
 }
 
-/* ── Showcase ── */
+/* ── Showcase: a lavender thumbnail preview; YouTube loads on click. ── */
 let scIdx = 0;
+function getShowcaseVideoId(videoUrl) {
+  const embedUrl = getYoutubeEmbedUrl(videoUrl);
+  return /\/embed\/([A-Za-z0-9_-]{11})(?:[/?#]|$)/.exec(embedUrl)?.[1] || '';
+}
 function renderShowcase() {
   const items = C.showcase || [];
   const slides = document.getElementById('showcase-slides');
   const dots   = document.getElementById('showcase-dots');
+  slides.replaceChildren();
+  dots.replaceChildren();
   items.forEach((item, i) => {
+    const videoId = getShowcaseVideoId(item.videoUrl);
     const slide = document.createElement('div');
     slide.className = 'showcase-slide' + (i === scIdx ? ' is-current' : '');
     slide.innerHTML = `
       <div class="showcase-video-wrap">
-        <iframe src="${item.videoUrl}?rel=0&modestbranding=1" allowfullscreen></iframe>
+        ${videoId ? `
+          <button type="button" class="showcase-preview" aria-label="${escHtml(item.title || 'Live2D Showcase')} 쇼케이스 영상 재생">
+            <img class="showcase-preview-image" src="https://i.ytimg.com/vi/${videoId}/maxresdefault.jpg"
+                 alt="" loading="${i === 0 ? 'eager' : 'lazy'}" decoding="async" width="1280" height="720">
+            <span class="showcase-preview-play" aria-hidden="true">
+              <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="M7 4.75a1 1 0 0 1 1.51-.86l11.04 7.25a1.02 1.02 0 0 1 0 1.72L8.51 20.1A1 1 0 0 1 7 19.25V4.75Z"/></svg>
+            </span>
+            <span class="showcase-preview-hint">WATCH SHOWCASE</span>
+          </button>
+        ` : `<iframe src="${item.videoUrl}" title="${escHtml(item.title || 'Live2D Showcase')}" loading="lazy" allowfullscreen></iframe>`}
         <div class="showcase-overlay">
           <div class="showcase-tag">LIVE2D<br>SHOWCASE</div>
           <div class="showcase-credits"><span>ILLUST / ${item.illust}</span><span>RIG / ${item.rig}</span></div>
@@ -4293,6 +4364,33 @@ function renderShowcase() {
         <div class="showcase-caption-sub">${item.subtitle}</div>
       </div>`;
     slides.appendChild(slide);
+    if (videoId) {
+      const poster = slide.querySelector('.showcase-preview-image');
+      if (poster) {
+        const fallback = `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`;
+        poster.addEventListener('error', () => {
+          if (poster.src !== fallback) poster.src = fallback;
+          else poster.style.display = 'none'; // Keep the lavender fallback clean if offline.
+        });
+        poster.addEventListener('load', () => {
+          // Some videos have no max-resolution thumbnail (120px placeholder).
+          if (poster.naturalWidth <= 120 && poster.src !== fallback) poster.src = fallback;
+        });
+      }
+      slide.querySelector('.showcase-preview').addEventListener('click', () => {
+        const wrap = slide.querySelector('.showcase-video-wrap');
+        if (!wrap || wrap.classList.contains('is-playing')) return;
+        const frame = document.createElement('iframe');
+        frame.className = 'showcase-live-player';
+        frame.title = `${item.title || 'Live2D Showcase'} — YouTube`;
+        frame.src = `https://www.youtube.com/embed/${videoId}?autoplay=1&playsinline=1&rel=0`;
+        frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+        frame.allowFullscreen = true;
+        frame.referrerPolicy = 'strict-origin-when-cross-origin';
+        wrap.classList.add('is-playing');
+        wrap.appendChild(frame);
+      });
+    }
     const dot = document.createElement('button');
     dot.className = 'slider-dot'+(i===0?' active':'');
     dot.onclick = () => goSlide(i); dots.appendChild(dot);
@@ -4308,6 +4406,11 @@ function goSlide(idx) {
   document.querySelectorAll('#showcase-dots .slider-dot').forEach((d,i)=>d.classList.toggle('active',i===scIdx));
   document.querySelectorAll('#showcase-slides .showcase-slide').forEach((slide,i)=>{
     slide.classList.toggle('is-current',i===scIdx);
+    // Leaving a slide stops its YouTube video and restores the preview.
+    if (i !== scIdx) {
+      slide.querySelector('.showcase-live-player')?.remove();
+      slide.querySelector('.showcase-video-wrap')?.classList.remove('is-playing');
+    }
   });
 }
 
