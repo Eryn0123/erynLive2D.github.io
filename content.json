@@ -209,11 +209,6 @@
         "showcaseUrl": "https://youtu.be/34oHfdYHCvk",
         "images": [
           {
-            "src": "images/sale_models/velvet_rose_vampire/01_cover.png",
-            "alt": "Velvet Rose Vampire 대표 이미지",
-            "caption": "모델 대표 이미지"
-          },
-          {
             "src": "images/sale_models/velvet_rose_vampire/02_expression_preview.png",
             "alt": "Velvet Rose Vampire 표정 미리보기",
             "caption": "표정 미리보기"
@@ -290,7 +285,7 @@
           "alt": "얼굴 표정 샘플 1",
           "caption": ""
         },
-         {
+        {
           "src": "images/face_detail/fd2.mp4",
           "alt": "얼굴 표정 샘플 2",
           "caption": ""
@@ -376,7 +371,8 @@
       "discount": "일러스트 / 리깅 각 5만원 할인",
       "discountPrice": 50000,
       "bonus": "감정 표정 파츠 총 5개",
-      "link": "https://artmug.kr/index.php?channel=view&uid=53626"
+      "link": "https://artmug.kr/index.php?channel=view&uid=53626",
+      "image": "images/collab/somaeng.png"
     },
     {
       "initial": "EKU",
@@ -384,7 +380,8 @@
       "discount": "일러스트 10만원 / 리깅 5만원 할인",
       "discountPrice": 50000,
       "bonus": "감정 표정 파츠 총 4개",
-      "link": "https://artmug.kr/index.php?channel=view&uid=55622"
+      "link": "https://artmug.kr/index.php?channel=view&uid=55622",
+      "image": "images/collab/eku.png"
     },
     {
       "initial": "Nae",
@@ -392,7 +389,8 @@
       "discount": "일러스트 / 리깅 각 5만원 할인",
       "discountPrice": 50000,
       "bonus": "감정 표정 파츠 총 3개",
-      "link": "https://artmug.kr/index.php?channel=view&uid=53061"
+      "link": "https://artmug.kr/index.php?channel=view&uid=53061",
+      "image": "images/collab/nae.png"
     },
     {
       "initial": "RioBH",
@@ -400,7 +398,8 @@
       "discount": "일러스트 / 리깅 각 5만원 할인",
       "discountPrice": 50000,
       "bonus": "감정 표정 파츠 총 3개",
-      "link": "https://artmug.kr/index.php?channel=view&uid=59776"
+      "link": "https://artmug.kr/index.php?channel=view&uid=59776",
+      "image": "images/collab/riobh.png"
     },
     {
       "initial": "Peach",
@@ -408,7 +407,8 @@
       "discount": "일러스트 / 리깅 각 5만원 할인",
       "discountPrice": 50000,
       "bonus": "감정 표정 파츠 총 7개",
-      "link": "https://artmug.kr/index.php?channel=view&uid=51109"
+      "link": "https://artmug.kr/index.php?channel=view&uid=51109",
+      "image": "images/collab/peach.png"
     },
     {
       "initial": "Cooing",
@@ -416,7 +416,8 @@
       "discount": "일러스트 / 리깅 각 5만원 할인",
       "discountPrice": 50000,
       "bonus": "감정 표정 파츠 총 5개",
-      "link": "https://artmug.kr/index.php?channel=view&uid=53653"
+      "link": "https://artmug.kr/index.php?channel=view&uid=53653",
+      "image": "images/collab/cooing.png"
     }
   ],
   "baseOptions": {
@@ -592,7 +593,6 @@
         "name": "치비 변환 (SD 변환)",
         "price": 150000
       }
-      
     ],
     "iosPhysics": [
       {
