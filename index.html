@@ -6385,6 +6385,41 @@ section.wrap.sec>.eb{
   object-position:center;
 }
 
+
+/* ═══════════════════════════════════════════════════════════
+   2026-12-07 · ArtMug embedded-page finishing pass
+   - A light canvas shows if the iframe is taller than the actual page
+   - Less crowded content columns; preserve existing aspect ratios
+   - Only visual layout polish; no changes to media/cost data
+   ═══════════════════════════════════════════════════════════ */
+html {
+  /* Keep the document's dark portfolio body unchanged.
+     Only the unused viewport beneath the footer is pale lavender. */
+  background-color:#f9f7ff!important;
+}
+@media (min-width:1024px) {
+  /* Slightly more air around cards inside wide ArtMug embeds. */
+  .wrap {
+    max-width:1100px!important;
+    padding-left:32px!important;
+    padding-right:32px!important;
+  }
+  #top > .grid {gap:clamp(32px,4vw,50px)!important}
+  #samples #eryn-sample-grid:not(.eryn-waiting-carousel-layout) {
+    column-gap:27px!important;
+    row-gap:31px!important;
+  }
+  #collab .collab-gallery {column-gap:26px!important;row-gap:30px!important}
+  #showcase .eryn-gallery-layout {gap:25px!important}
+}
+/* Preserve comfortable narrow-screen gutters rather than overriding mobile grids. */
+@media (min-width:721px) and (max-width:1023px) {
+  .wrap {padding-left:28px!important;padding-right:28px!important}
+}
+@media (max-width:720px) {
+  .wrap {padding-left:19px!important;padding-right:19px!important}
+}
+
 </style>
 </head>
 <body>
@@ -7833,5 +7868,71 @@ renderHero();renderShowcase();renderSamples();renderSale();renderPricing();rende
   updateBar();onScroll();
 })();
 </script>
+
+<script id="eryn-artmug-iframe-navigation">
+/* Internal anchor navigation + optional parent-side auto-height bridge.
+   Without the parent script, ordinary iframe scrolling works at 900px height.
+   The parent bridge is only enabled after an explicit ready handshake. */
+(()=>{
+  'use strict';
+  let hostReady=false;
+  let sizeQueued=false;
+  const isEmbedded = window.parent !== window;
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const motion = () => reduceMotion.matches ? 'auto' : 'smooth';
+
+  function sendSize(){
+    if(!isEmbedded || !hostReady || sizeQueued)return;
+    sizeQueued=true;
+    requestAnimationFrame(()=>{
+      sizeQueued=false;
+      const height=Math.ceil(document.body.scrollHeight);
+      if(height>0 && Number.isFinite(height)) {
+        window.parent.postMessage({source:'eryn-artmug',type:'height',height},'*');
+      }
+    });
+  }
+
+  window.addEventListener('message',event=>{
+    if(!isEmbedded || event.source!==window.parent)return;
+    if(event.data?.source==='eryn-artmug-host' && event.data.type==='ready'){
+      hostReady=true;
+      sendSize();
+    }
+  });
+
+  function navigateTo(section){
+    /* A 10,000px iframe often has no internal scroll room.
+       In the optional auto-height embed, ask the parent to scroll instead. */
+    if(isEmbedded && hostReady){
+      const top=Math.max(0,Math.round(section.getBoundingClientRect().top+window.scrollY));
+      window.parent.postMessage({source:'eryn-artmug',type:'navigate',top},'*');
+    }else{
+      section.scrollIntoView({behavior:motion(),block:'start'});
+    }
+  }
+
+  document.addEventListener('click',event=>{
+    const a=event.target.closest?.('a[href^="#"]');
+    if(!a)return;
+    const hash=a.getAttribute('href')?.slice(1);
+    if(!hash)return;
+    let id;
+    try{id=decodeURIComponent(hash)}catch{return}
+    const section=document.getElementById(id);
+    if(!section)return;
+    event.preventDefault();
+    try{history.replaceState(null,'','#'+encodeURIComponent(id))}catch{}
+    navigateTo(section);
+  });
+
+  if(typeof ResizeObserver==='function'){
+    new ResizeObserver(sendSize).observe(document.body);
+  }
+  window.addEventListener('load',sendSize);
+  document.fonts?.ready?.then(sendSize).catch(()=>{});
+})();
+</script>
+
 </body>
 </html>
