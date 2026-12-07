@@ -6608,6 +6608,60 @@ html {
   }
 }
 
+
+/* ERYN 2026-12-08: In ArtMug a tall iframe's own viewport can be 11,000px.
+   Fixed, vertically centered dialogs therefore appear thousands of px below a click.
+   Anchor the preview to the *clicked* coordinate inside the iframe instead. */
+#eryn-media-modal {
+  position:absolute!important;
+  inset:0!important;
+  display:block!important;
+  padding:0!important;
+  z-index:999999!important;
+  pointer-events:none;
+}
+#eryn-media-modal[hidden]{display:none!important}
+#eryn-media-modal .eryn-media-backdrop {
+  position:absolute!important;
+  inset:0!important;
+  pointer-events:auto;
+}
+#eryn-media-modal .eryn-media-window {
+  position:absolute!important;
+  left:50%!important;
+  top:var(--eryn-zoom-anchor-y, 0px)!important;
+  transform:translate(-50%,-50%)!important;
+  width:min(calc(100% - 28px), 960px)!important;
+  max-height:720px!important;
+  padding:clamp(8px,1.5vw,14px)!important;
+  pointer-events:auto;
+}
+#eryn-media-modal #eryn-media-window-content{
+  max-height:690px!important;
+  max-width:100%;
+  overflow:auto;
+}
+#eryn-media-modal #eryn-media-window-content video,
+#eryn-media-modal #eryn-media-window-content img{
+  max-width:100%!important;
+  max-height:680px!important;
+  width:auto;
+  height:auto;
+  object-fit:contain!important;
+}
+#models #eryn-model-root .eryn-premade-photo-stage > img[data-showroom="zoom"]{
+  cursor:zoom-in!important;
+}
+#models #eryn-model-root .eryn-premade-photo-stage > img[data-showroom="zoom"]:focus-visible{
+  outline:3px solid #B49AEF;
+  outline-offset:-4px;
+}
+@media(max-width:600px){
+  #eryn-media-modal .eryn-media-window{max-height:530px!important}
+  #eryn-media-modal #eryn-media-window-content{max-height:510px!important}
+  #eryn-media-modal #eryn-media-window-content video,
+  #eryn-media-modal #eryn-media-window-content img{max-height:490px!important}
+}
 </style>
 </head>
 <body>
@@ -7240,7 +7294,7 @@ function renderSamples(){
       const expand=e.target.closest('[data-wait-expand]');
       if(dir && items.length>1){waitingIndex+=Number(dir.dataset.waitDir);drawWaiting(items);}
       if(itemBtn){waitingIndex=Number(itemBtn.dataset.waitItem);drawWaiting(items);}
-      if(expand){const video=grid.querySelector('.eryn-waiting-stage video');if(video)openVideoModal(video);}
+      if(expand){const video=grid.querySelector('.eryn-waiting-stage video');if(video)openVideoModal(video,e);}
       return;
     }
     const more=e.target.closest('[data-more-samples]');
@@ -7260,7 +7314,7 @@ function renderSamples(){
       if(!stage)return;
       let preview=stage.querySelector('video');
       if(!preview){preview=document.createElement('video');preview.src=stage.dataset.src||'';}
-      if(preview.src)openVideoModal(preview);
+      if(preview.src)openVideoModal(preview,e);
     }
   });
   // Enter/Space on a focused sample card opens the zoom view as well.
@@ -7274,7 +7328,7 @@ function renderSamples(){
     if(!stage)return;
     let preview=stage.querySelector('video');
     if(!preview){preview=document.createElement('video');preview.src=stage.dataset.src||'';}
-    if(preview.src)openVideoModal(preview);
+    if(preview.src)openVideoModal(preview,e);
   });
   select(activeCategory);
   document.addEventListener('visibilitychange',()=>{
@@ -7312,7 +7366,7 @@ function renderSale(){
         <div class="eryn-premade-media-pane">
           <div class="eryn-premade-photo-card eryn-premade-polaroid">
             <div class="eryn-premade-photo-stage eryn-sale-wide">
-              ${photo?`<img src="${esc(media(photo.src,'image'))}" alt="${attr(photo,'alt',it.title)}" decoding="async" onerror="this.style.visibility='hidden'">`:'<div class="eryn-sale-empty">모델 이미지를 준비하고 있습니다.</div>'}
+              ${photo?`<img src="${esc(media(photo.src,'image'))}" alt="${attr(photo,'alt',it.title)}" decoding="async" onerror="this.style.visibility='hidden'" data-showroom="zoom" role="button" tabindex="0" aria-label="${attr(photo,'alt',it.title)} 확대 보기">`:'<div class="eryn-sale-empty">모델 이미지를 준비하고 있습니다.</div>'}
               ${photo?`<button type="button" class="eryn-premade-expand" data-showroom="zoom" aria-label="모델 이미지 확대">↗</button>`:''}
             </div>
             <div class="eryn-premade-photos-foot">
@@ -7375,7 +7429,7 @@ function renderSale(){
       stage.classList.add('eryn-sale-wide');
       stage.classList.remove('eryn-sale-square');
     }
-    if(img){img.style.visibility='';img.src=media(photo.src,'image');img.alt=photo.alt||it.title;}
+    if(img){img.style.visibility='';img.src=media(photo.src,'image');img.alt=photo.alt||it.title;img.setAttribute('aria-label',(photo.alt||it.title)+' 확대 보기');}
     const current=root.querySelector('.eryn-premade-photo-label span');
     const caption=root.querySelector('.eryn-premade-photo-label small');
     if(current)current.textContent=`MODEL GALLERY · ${String(salePhotoIndex+1).padStart(2,'0')} / ${String(imgs.length).padStart(2,'0')}`;
@@ -7396,7 +7450,14 @@ function renderSale(){
     }
     if(what==='play'){saleVideoPlaying=true;render();}
     if(what==='select'){salePhotoIndex=Number(b.dataset.photoIndex);updatePhoto();}
-    if(what==='zoom'&&imgs[salePhotoIndex]){openImageModal(media(imgs[salePhotoIndex].src,'image'),imgs[salePhotoIndex].alt||items[saleIndex].title);}
+    if(what==='zoom'&&imgs[salePhotoIndex]){openImageModal(media(imgs[salePhotoIndex].src,'image'),imgs[salePhotoIndex].alt||items[saleIndex].title,e);}
+  });
+  root.addEventListener('keydown',e=>{
+    if(e.key!=='Enter'&&e.key!==' ')return;
+    if(!e.target.matches('.eryn-premade-photo-stage > img[data-showroom="zoom"]'))return;
+    e.preventDefault();
+    const imgs=saleGalleryImages(items[saleIndex]);
+    if(imgs[salePhotoIndex])openImageModal(media(imgs[salePhotoIndex].src,'image'),imgs[salePhotoIndex].alt||items[saleIndex].title,e);
   });
   buttons?.addEventListener('click',e=>{const b=e.target.closest('[data-idx]');if(b){saleIndex=Number(b.dataset.idx);salePhotoIndex=0;saleVideoPlaying=false;render();}});
   render();
@@ -7778,22 +7839,45 @@ async function copyQuote(){
   }catch(err){$('quote-copy-feedback').textContent='복사가 차단됐어요. 브라우저의 복사 권한을 확인해주세요.';}
 }
 
-// DISPLAY-ONLY CUSTOM MODALS: never call showModal(), change body overflow,
-// or auto-focus the original element; avoids Artmug's parent iframe scroll jump.
+// DISPLAY-ONLY CUSTOM MODALS: inside ArtMug the iframe may be ~11,000px tall.
+// Its viewport center is not the visitor's visible screen center. Instead,
+// render the popup right around the point that was clicked/keyboard activated.
+// Never modify document/body scrolling or focus (either can jump the parent page).
 function closePreview(){
   const modal=$('eryn-media-modal');if(!modal)return;
   modal.hidden=true;modal.replaceChildren();
 }
-function buildModal(){
-  const dialog=$('eryn-media-modal');dialog.hidden=false;
-  dialog.innerHTML='<div class="eryn-media-backdrop" data-close="1"></div><div class="eryn-media-window" role="dialog" aria-label="확대 미리보기"><button class="eryn-modal-close" type="button" data-close="1" aria-label="닫기">×</button><div id="eryn-media-window-content"></div></div>';
+function getPreviewClickY(anchor){
+  const pageScroll=window.scrollY||document.documentElement.scrollTop||0;
+  if(anchor&&Number.isFinite(anchor.clientY)&&anchor.type!=='keydown'){
+    return Math.round(anchor.clientY+pageScroll);
+  }
+  const target=anchor?.target instanceof Element?anchor.target:
+    anchor instanceof Element?anchor:null;
+  if(target){
+    const rect=target.getBoundingClientRect();
+    return Math.round(rect.top+pageScroll+Math.min(rect.height/2,160));
+  }
+  return Math.round(pageScroll+window.innerHeight/2);
+}
+function buildModal(anchor){
+  const dialog=$('eryn-media-modal');
+  // Absolute-positioned overlay covers the actual iframe document, regardless
+  // of its fixed 11,000px height. The preview itself is anchored at the click.
+  const pageHeight=Math.max(document.documentElement.scrollHeight,document.body.scrollHeight,window.innerHeight);
+  const clickY=getPreviewClickY(anchor);
+  const previewMaxHeight=window.matchMedia('(max-width:600px)').matches?530:720;
+  const panelY=Math.min(Math.max(clickY,previewMaxHeight/2+16),Math.max(previewMaxHeight/2+16,pageHeight-previewMaxHeight/2-16));
+  dialog.style.height=pageHeight+'px';
+  dialog.style.setProperty('--eryn-zoom-anchor-y',panelY+'px');
+  dialog.innerHTML='<div class="eryn-media-backdrop" data-close="1"></div><div class="eryn-media-window" role="dialog" aria-modal="true" aria-label="확대 미리보기"><button class="eryn-modal-close" type="button" data-close="1" aria-label="닫기">×</button><div id="eryn-media-window-content"></div></div>';
   dialog.onclick=e=>{if(e.target.closest('[data-close]'))closePreview();};
-  // Important: do not restore focus to the old button (the host Artmug page may scroll).
+  dialog.hidden=false;
   return $('eryn-media-window-content');
 }
-function openImageModal(url,alt){const body=buildModal();body.innerHTML=`<img class="eryn-modal-image" alt="${esc(alt)}" src="${esc(url)}">`;}
-function openVideoModal(video){
-  const body=buildModal();const v=document.createElement('video');v.controls=true;v.autoplay=true;v.loop=true;v.playsInline=true;v.src=video.currentSrc||video.src;
+function openImageModal(url,alt,anchor){const body=buildModal(anchor);body.innerHTML=`<img class="eryn-modal-image" alt="${esc(alt)}" src="${esc(url)}">`;}
+function openVideoModal(video,anchor){
+  const body=buildModal(anchor);const v=document.createElement('video');v.controls=true;v.autoplay=true;v.loop=true;v.playsInline=true;v.src=video.currentSrc||video.src;
   v.muted=false;body.append(v);
   if(Number.isFinite(video.currentTime)){try{v.currentTime=video.currentTime;}catch{}}
   v.play().catch(()=>{v.muted=true;v.play().catch(()=>{});});
