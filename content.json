@@ -28,8 +28,8 @@
   },
   "event": {
     "_설명": "첫 화면 할인 행사 배너. 실제 견적에서 차감되는 금액은 baseOptions.plans의 eventDiscount에서 수정합니다.",
-    "enabled": false,
-    "title": "2026년 리깅 이벤트",
+    "enabled": true,
+    "title": "페이지 리뉴얼 할인 이벤트",
     "badge": "협업 할인 중복 가능",
     "description": "Live2D LD 전신 Full Body 리깅 10만원 할인",
     "endDate": "2026-12-31",
