@@ -6422,6 +6422,192 @@ html {
   .wrap {padding-left:19px!important;padding-right:19px!important}
 }
 
+
+/* ═══════════════════════════════════════════════════════════════
+   ERYN 2026-12-08 · Three targeted refinements for ArtMug embeds
+   1. Active event uses a continuous pearl surface (no white band).
+   2. Every sample card opens its existing full-size video preview.
+   3. Sale showroom gets a larger editorial gallery and responsive
+      staggered layout, with compact prices and more legible features.
+   ═══════════════════════════════════════════════════════════════ */
+
+/* The earlier pearl accent set an opaque background on active offers.
+   Override that selector (and its !important) only inside this banner. */
+#slots #eryn-event.is-active .event-offer,
+#slots #eryn-event .event-offer{
+  background:transparent!important;
+  background-image:none!important;
+  border:0!important;
+  box-shadow:none!important;
+  padding:0!important;
+}
+
+/* Click anywhere on a sample card; corner expand remains a visual hint. */
+#samples #eryn-sample-grid .sample-card{cursor:pointer}
+#samples #eryn-sample-grid .sample-video-stage,
+#samples #eryn-sample-grid .sample-foot{cursor:zoom-in}
+#samples #eryn-sample-grid .sample-card:focus-visible{
+  outline:3px solid #BCA3F7;
+  outline-offset:5px;
+}
+#samples #eryn-sample-grid .sample-card video:not([controls]){pointer-events:none}
+
+/* Sale grid: photo/price lead the first fold; showcase and features
+   fill the second row. The 16:9 gallery remains uncropped. */
+@media (min-width:901px){
+  #models #eryn-model-root .eryn-premade-layout{
+    display:grid!important;
+    grid-template-columns:minmax(0,1.52fr) minmax(0,1fr)!important;
+    grid-template-areas:
+      'gallery heading'
+      'gallery prices'
+      'video features'
+      'navigation navigation';
+    grid-template-rows:auto auto auto auto;
+    column-gap:clamp(19px,2.5vw,28px)!important;
+    row-gap:20px!important;
+    padding:clamp(17px,2.35vw,27px)!important;
+    align-items:start!important;
+  }
+  #models #eryn-model-root .eryn-premade-media-pane,
+  #models #eryn-model-root .eryn-premade-info-pane{
+    display:contents!important;
+  }
+  #models #eryn-model-root .eryn-premade-polaroid{grid-area:gallery;align-self:stretch}
+  #models #eryn-model-root .eryn-premade-head-copy{grid-area:heading;align-self:start}
+  #models #eryn-model-root .eryn-premade-price{grid-area:prices;align-self:end}
+  #models #eryn-model-root .eryn-premade-video-card{grid-area:video;align-self:start}
+  #models #eryn-model-root .eryn-premade-info-card{grid-area:features;align-self:start}
+  #models #eryn-model-root .eryn-premade-model-nav{grid-area:navigation}
+  #models #eryn-model-root .eryn-premade-head-copy h3{
+    font-size:clamp(27px,3.15vw,41px)!important;
+    line-height:1.13!important;
+    overflow-wrap:normal!important;
+    word-break:keep-all;
+  }
+  #models #eryn-model-root .eryn-premade-info-card{
+    min-height:0!important;
+    padding:18px 17px!important;
+  }
+}
+#models #eryn-model-root .eryn-premade-polaroid{
+  padding:12px 12px 14px!important;
+  border-radius:20px!important;
+}
+#models #eryn-model-root .eryn-premade-photo-stage{
+  min-height:0!important;
+  height:auto!important;
+  aspect-ratio:16/9!important;
+  border-radius:11px!important;
+}
+#models #eryn-model-root .eryn-premade-photo-stage > img{
+  object-fit:cover!important;
+  padding:0!important;
+}
+#models #eryn-model-root .eryn-premade-photos-foot{
+  padding:13px 4px 0!important;
+}
+#models #eryn-model-root .eryn-premade-photo-label{
+  gap:8px!important;
+  flex-wrap:wrap;
+}
+#models #eryn-model-root .eryn-premade-video-card{
+  padding:12px!important;
+  border-radius:20px!important;
+}
+#models #eryn-model-root .eryn-premade-video-top{margin:0 2px 10px!important}
+#models #eryn-model-root .eryn-premade-info-card{
+  background:rgba(255,255,255,.60)!important;
+  border:1px solid rgba(222,211,240,.80)!important;
+  border-radius:19px!important;
+  box-shadow:none!important;
+}
+#models #eryn-model-root .eryn-premade-features{
+  grid-template-columns:1fr!important;
+  gap:7px!important;
+}
+#models #eryn-model-root .eryn-premade-features span{
+  min-height:0!important;
+  padding:9px 10px!important;
+  font-size:11px!important;
+  line-height:1.55!important;
+  border-radius:11px!important;
+  overflow-wrap:anywhere;
+}
+/* Distinguish the total without forcing three large boxes in the narrow pane. */
+#models #eryn-model-root .eryn-premade-price{
+  border-radius:18px!important;
+  box-shadow:0 6px 20px rgba(113,88,167,.07)!important;
+}
+#models #eryn-model-root .eryn-premade-price .eryn-price-parts{
+  padding:15px 15px 13px!important;
+  grid-template-columns:minmax(0,1fr) 13px minmax(0,1fr)!important;
+  column-gap:3px!important;
+}
+#models #eryn-model-root .eryn-premade-price .eryn-price-part{
+  gap:3px!important;
+}
+#models #eryn-model-root .eryn-premade-price .eryn-price-part span{
+  font-size:10px!important;
+}
+#models #eryn-model-root .eryn-premade-price .eryn-price-part b{
+  font-size:clamp(15px,1.55vw,19px)!important;
+  letter-spacing:-.05em!important;
+}
+#models #eryn-model-root .eryn-premade-price .eryn-price-plus{
+  font-size:15px!important;
+  margin:0!important;
+}
+#models #eryn-model-root .eryn-premade-price .eryn-price-total{
+  padding:15px 15px 17px!important;
+  gap:8px!important;
+  flex-wrap:wrap!important;
+}
+#models #eryn-model-root .eryn-premade-price .eryn-price-total>span{
+  font-size:11px!important;
+}
+#models #eryn-model-root .eryn-premade-price .eryn-price-total strong{
+  font-size:clamp(24px,2.55vw,34px)!important;
+  margin-left:auto!important;
+}
+#models #eryn-model-root .eryn-premade-model-nav{
+  padding:4px 0 0!important;
+  margin:0!important;
+}
+/* Below tablet widths switch back to a linear one-column story. */
+@media(max-width:900px){
+  #models #eryn-model-root .eryn-premade-layout{
+    display:flex!important;
+    flex-direction:column!important;
+    gap:15px!important;
+    padding:clamp(14px,3vw,23px)!important;
+  }
+  #models #eryn-model-root .eryn-premade-media-pane,
+  #models #eryn-model-root .eryn-premade-info-pane{
+    display:contents!important;
+  }
+  #models #eryn-model-root .eryn-premade-head-copy{order:0;width:100%!important}
+  #models #eryn-model-root .eryn-premade-polaroid{order:1;width:100%!important}
+  #models #eryn-model-root .eryn-premade-price{order:2;width:100%!important}
+  #models #eryn-model-root .eryn-premade-video-card{order:3;width:100%!important}
+  #models #eryn-model-root .eryn-premade-info-card{order:4;width:100%!important}
+  #models #eryn-model-root .eryn-premade-model-nav{order:5;width:100%!important}
+  #models #eryn-model-root .eryn-premade-head-copy h3{font-size:clamp(27px,5vw,38px)!important}
+  #models #eryn-model-root .eryn-premade-info-card{padding:17px!important}
+  #models #eryn-model-root .eryn-premade-price .eryn-price-part b{font-size:clamp(16px,3vw,21px)!important}
+}
+@media(max-width:430px){
+  #models #eryn-model-root .eryn-premade-features{grid-template-columns:1fr!important}
+  #models #eryn-model-root .eryn-premade-price .eryn-price-total{
+    flex-direction:column!important;
+    align-items:flex-start!important;
+  }
+  #models #eryn-model-root .eryn-premade-price .eryn-price-total strong{
+    margin-left:0!important;
+    font-size:30px!important;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -7021,7 +7207,7 @@ function renderSamples(){
     grid.classList.toggle('eryn-mobile-collapsed',samples.length>2);
     grid.classList.remove('eryn-mobile-expanded');
     const cardAspect=portraitSample?'1 / 2':'1 / 1';
-    grid.innerHTML=samples.map((it,i)=>`<article class="sample-card"><div class="sample-video-stage loading" data-eryn-aspect="${portraitSample?'portrait':'square'}" style="aspect-ratio:${cardAspect}" data-src="${esc(media(it.src))}"><span class="sample-loading">✧ 영상 준비 중</span></div><div class="sample-foot"><span>${esc(it.caption||it.alt||cat.label)}</span><span class="mut">${String(i+1).padStart(2,'0')}</span></div></article>`).join('')+
+    grid.innerHTML=samples.map((it,i)=>`<article class="sample-card" tabindex="0" aria-label="${esc(it.caption||it.alt||cat.label)} 확대 보기"><div class="sample-video-stage loading" data-eryn-aspect="${portraitSample?'portrait':'square'}" style="aspect-ratio:${cardAspect}" data-src="${esc(media(it.src))}"><span class="sample-loading">✧ 영상 준비 중</span></div><div class="sample-foot"><span>${esc(it.caption||it.alt||cat.label)}</span><span class="mut">${String(i+1).padStart(2,'0')}</span></div></article>`).join('')+
       (samples.length>2?`<button type="button" class="eryn-mobile-more" data-more-samples aria-expanded="false">나머지 샘플 ${samples.length-2}개 더 보기 <span aria-hidden="true">⌄</span></button>`:'');
     observeSampleMedia(grid);
   };
@@ -7066,7 +7252,29 @@ function renderSamples(){
       // Newly revealed videos are observed and will load only when scrolled into view.
       return;
     }
-    const b=e.target.closest('.sample-expand');if(b){const small=b.parentElement.querySelector('video');if(small)openVideoModal(small);}
+    // Entire sample card opens the same enlarged player as the corner arrow.
+    // Reuse the currently buffered preview when present; keep lazy loading intact.
+    const card=e.target.closest('.sample-card');
+    if(card){
+      const stage=card.querySelector('.sample-video-stage');
+      if(!stage)return;
+      let preview=stage.querySelector('video');
+      if(!preview){preview=document.createElement('video');preview.src=stage.dataset.src||'';}
+      if(preview.src)openVideoModal(preview);
+    }
+  });
+  // Enter/Space on a focused sample card opens the zoom view as well.
+  grid.addEventListener('keydown',e=>{
+    if(e.key!=='Enter'&&e.key!==' ')return;
+    if(e.target.closest('button, input, select, textarea, a, video'))return;
+    const card=e.target.closest('.sample-card');
+    if(!card)return;
+    e.preventDefault();
+    const stage=card.querySelector('.sample-video-stage');
+    if(!stage)return;
+    let preview=stage.querySelector('video');
+    if(!preview){preview=document.createElement('video');preview.src=stage.dataset.src||'';}
+    if(preview.src)openVideoModal(preview);
   });
   select(activeCategory);
   document.addEventListener('visibilitychange',()=>{
