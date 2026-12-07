@@ -6662,6 +6662,97 @@ html {
   #eryn-media-modal #eryn-media-window-content video,
   #eryn-media-modal #eryn-media-window-content img{max-height:490px!important}
 }
+
+
+/* ═════════════════════════════════════════════════════════════
+   ERYN / 2026-12-08 / event, slots, sample proportions and frames
+   - Remove only event/booking stitch outlines, keeping other styles.
+   - Free-movement 1200×1000 videos use 6:5 source ratio.
+   - Slightly strengthen waiting-screen and showcase outer strokes.
+   - Video navigation, click-to-zoom, media sources and JSON unchanged.
+   ═════════════════════════════════════════════════════════════ */
+
+/* Event and booking: quiet pearl cards instead of stitched stationery. */
+#slots #eryn-event,
+#slots #eryn-event.is-active,
+#slots #eryn-event.is-ended,
+#slots #eryn-slots-wrap {
+  outline:0 none!important;
+  outline-offset:0!important;
+  border:1px solid #ded5ef!important;
+  border-radius:22px!important;
+  box-shadow:0 12px 28px rgba(81,61,126,.065), inset 0 1px 0 rgba(255,255,255,.94)!important;
+}
+#slots #eryn-event,
+#slots #eryn-event.is-active {
+  background:linear-gradient(112deg,#fcfaff 0%,#f5f0fd 58%,#f1f1fd 100%)!important;
+}
+#slots #eryn-event.is-ended {
+  background:linear-gradient(112deg,#fcfbff 0%,#f7f5fb 100%)!important;
+}
+#slots #eryn-slots-wrap {
+  background:linear-gradient(115deg,#fffefd 0%,#fbf9ff 53%,#f3f3fe 100%)!important;
+}
+/* The old top color-stripe and dashed stitch are unnecessary here. */
+#slots #eryn-event::before,
+#slots #eryn-slots-wrap::before {
+  content:none!important;
+  display:none!important;
+}
+#slots #eryn-event .event-offer,
+#slots #eryn-event.is-active .event-offer{
+  border:0!important;
+  background:none!important;
+  box-shadow:none!important;
+}
+#slots .slot-mini{
+  border:1px solid #e1d9ef!important;
+  border-radius:16px!important;
+  box-shadow:0 4px 12px rgba(89,73,128,.045)!important;
+  background:linear-gradient(145deg,#f8f6fd,#f2effa)!important;
+}
+#slots .slot-mini.is-open{
+  background:linear-gradient(145deg,#f1f4ff,#edf4fb)!important;
+  border-color:#d5ddef!important;
+}
+#slots .slot-mini.is-full{
+  background:linear-gradient(145deg,#f7f6fb,#f1f0f7)!important;
+  border-color:#e4dfec!important;
+}
+#slots .slot-mini::before{content:none!important;display:none!important}
+#slots .slot-mini:hover{
+  border-color:#cbbce7!important;
+  box-shadow:0 7px 18px rgba(91,72,139,.075)!important;
+}
+@media(max-width:480px){
+  #slots #eryn-event,#slots #eryn-event.is-active,#slots #eryn-event.is-ended,
+  #slots #eryn-slots-wrap{border-radius:19px!important}
+}
+
+/* Free movement: the six clips are 1200x1000, unlike square face/phys.
+   Keep the existing three-column card grid and make frames 6:5 only here. */
+#samples #eryn-sample-grid.eryn-sample-wide-grid:not(.eryn-waiting-carousel-layout) .sample-video-stage,
+#samples #eryn-sample-grid .sample-video-stage[data-eryn-aspect="wide"]{
+  aspect-ratio:6 / 5!important;
+  height:auto!important;
+}
+#samples #eryn-sample-grid .sample-video-stage[data-eryn-aspect="wide"] video{
+  width:100%;height:100%;object-fit:contain!important;
+}
+
+/* The main showcase and waiting-screen frame should read as a real card,
+   not a hairline around a light panel on the dark portfolio background. */
+#showcase .eryn-gallery-primary,
+#showcase .eryn-showcase-current{
+  border:2px solid rgba(230,218,253,.94)!important;
+  box-sizing:border-box!important;
+}
+#samples .eryn-waiting-showcase,
+#samples .eryn-waiting-feature{
+  border:2px solid rgba(229,217,252,.95)!important;
+  box-sizing:border-box!important;
+}
+
 </style>
 </head>
 <body>
@@ -7234,6 +7325,7 @@ function renderSamples(){
     grid.classList.toggle('eryn-sample-portrait-grid',id!=='waiting'&&portraitSample);
     grid.classList.toggle('eryn-sample-chibi-grid',id==='chibi');
     grid.classList.toggle('eryn-sample-square-grid',id!=='waiting'&&!portraitSample);
+    grid.classList.toggle('eryn-sample-wide-grid',id==='free');
     if(id==='waiting'){
       grid.classList.remove('eryn-mobile-collapsed','eryn-mobile-expanded');
       waitingIndex=0;
@@ -7260,8 +7352,8 @@ function renderSamples(){
     const samples=cat.samples||[];
     grid.classList.toggle('eryn-mobile-collapsed',samples.length>2);
     grid.classList.remove('eryn-mobile-expanded');
-    const cardAspect=portraitSample?'1 / 2':'1 / 1';
-    grid.innerHTML=samples.map((it,i)=>`<article class="sample-card" tabindex="0" aria-label="${esc(it.caption||it.alt||cat.label)} 확대 보기"><div class="sample-video-stage loading" data-eryn-aspect="${portraitSample?'portrait':'square'}" style="aspect-ratio:${cardAspect}" data-src="${esc(media(it.src))}"><span class="sample-loading">✧ 영상 준비 중</span></div><div class="sample-foot"><span>${esc(it.caption||it.alt||cat.label)}</span><span class="mut">${String(i+1).padStart(2,'0')}</span></div></article>`).join('')+
+    const cardAspect=portraitSample?'1 / 2':id==='free'?'6 / 5':'1 / 1';
+    grid.innerHTML=samples.map((it,i)=>`<article class="sample-card" tabindex="0" aria-label="${esc(it.caption||it.alt||cat.label)} 확대 보기"><div class="sample-video-stage loading" data-eryn-aspect="${portraitSample?'portrait':id==='free'?'wide':'square'}" style="aspect-ratio:${cardAspect}" data-src="${esc(media(it.src))}"><span class="sample-loading">✧ 영상 준비 중</span></div><div class="sample-foot"><span>${esc(it.caption||it.alt||cat.label)}</span><span class="mut">${String(i+1).padStart(2,'0')}</span></div></article>`).join('')+
       (samples.length>2?`<button type="button" class="eryn-mobile-more" data-more-samples aria-expanded="false">나머지 샘플 ${samples.length-2}개 더 보기 <span aria-hidden="true">⌄</span></button>`:'');
     observeSampleMedia(grid);
   };
