@@ -6349,6 +6349,42 @@ section.wrap.sec>.eb{
   }
 }
 
+
+/* ══ 2026-12-07 / Media edge-to-edge + crisp previews ═════════════════════════
+   The paper-frame margins themselves are intentional. Only inner, empty bands
+   introduced by `contain` and `<img>` padding are removed. */
+#top #eryn-hero-film .hero-film-screen {
+  position:relative;
+  overflow:hidden;
+}
+#top #eryn-hero-film .hero-film-video {
+  object-fit:cover!important;
+  object-position:center center!important;
+  padding:0!important;
+}
+#models #eryn-model-root .eryn-premade-photo-stage {
+  aspect-ratio:16/9!important;
+  overflow:hidden;
+}
+#models #eryn-model-root .eryn-premade-photo-stage > img {
+  box-sizing:border-box;
+  display:block;
+  width:100%;height:100%;
+  inset:0;
+  padding:0!important;
+  object-fit:cover!important;
+  object-position:center center!important;
+}
+#models #eryn-model-root .eryn-premade-thumbnails img {
+  padding:0!important;
+  object-fit:cover!important;
+}
+/* Showcase preview follows its 16:9 frame without distortion. */
+#showcase .eryn-gallery-screen > img {
+  object-fit:cover;
+  object-position:center;
+}
+
 </style>
 </head>
 <body>
@@ -6667,12 +6703,58 @@ function renderHero() {
 
 // SHOWCASE — The concept's 3 featured landscape images + More gallery remains intact.
 function ytId(url){return (String(url||'').match(/(?:embed\/|youtu\.be\/|v=)([A-Za-z0-9_-]{11})/)||[])[1]||'';}
+
+// A custom `thumbnail` in content.json wins. Relative paths load from GitHub Pages.
+// Otherwise start with YouTube maxresdefault (1280x720 when the video provides it).
+function showcaseThumbnail(item){
+  const custom=String(item?.thumbnail||'').trim();
+  if(custom)return media(custom,'image');
+  const id=ytId(item?.videoUrl||'');
+  return id ? `https://i.ytimg.com/vi/${id}/maxresdefault.jpg` : '';
+}
+function youtubeThumbAttrs(item){
+  const id=ytId(item?.videoUrl||'');
+  return id && !String(item?.thumbnail||'').trim()
+    ? ` data-eryn-yt-id="${id}" data-eryn-yt-quality="0"`
+    : '';
+}
+// Many older YouTube uploads do not have maxresdefault. Check real dimensions:
+// a missing 1280px thumbnail may return a tiny placeholder instead of an error.
+// Capture events to support images that are rebuilt when the selected work changes.
+function advanceYoutubeThumb(img){
+  const id=img.dataset.erynYtId;
+  if(!/^[a-zA-Z0-9_-]{11}$/.test(id||''))return;
+  const level=Number(img.dataset.erynYtQuality||0);
+  const variants=['maxresdefault','sddefault','hqdefault'];
+  if(level>=variants.length-1){
+    img.style.visibility='hidden';
+    return;
+  }
+  img.dataset.erynYtQuality=String(level+1);
+  img.src=`https://i.ytimg.com/vi/${id}/${variants[level+1]}.jpg`;
+}
+document.addEventListener('error',event=>{
+  const img=event.target;
+  if(!(img instanceof HTMLImageElement))return;
+  if(img.dataset.erynYtId)advanceYoutubeThumb(img);
+},true);
+document.addEventListener('load',event=>{
+  const img=event.target;
+  if(!(img instanceof HTMLImageElement) || !img.dataset.erynYtId)return;
+  const level=Number(img.dataset.erynYtQuality||0);
+  if((level===0 && img.naturalWidth<960) || (level===1 && img.naturalWidth<600)){
+    advanceYoutubeThumb(img);
+  } else {
+    img.style.visibility='visible';
+  }
+},true);
+
 function makeShowcase(item){
   const id=ytId(item.videoUrl);
-  const thumb=item.thumbnail || (id?`https://i.ytimg.com/vi/${id}/hqdefault.jpg`:'');
+  const thumb=showcaseThumbnail(item);
   return `<article class="showcase-work">
     <div class="showcase-cover" data-video-id="${esc(id)}" data-video-title="${attr(item,'title')}">
-      ${thumb?`<img loading="lazy" decoding="async" alt="${attr(item,'title')} 썸네일" src="${esc(thumb)}">`:''}
+      ${thumb?`<img loading="lazy" decoding="async" alt="${attr(item,'title')} 썸네일" src="${esc(thumb)}"${youtubeThumbAttrs(item)}>`:''}
       <button class="showcase-custom-play" type="button" aria-label="${attr(item,'title')} 쇼케이스 재생">▶</button>
     </div><div class="showcase-work-meta"><strong>${attr(item,'title')}</strong><p class="mut">${attr(item,'subtitle')}</p><small>ILLUST ${attr(item,'illust')} · RIG ${attr(item,'rig','ERYN')}</small></div>
   </article>`;
@@ -6705,9 +6787,9 @@ function renderShowcase(){
       <div class="eryn-gallery-list" id="eryn-gallery-list" role="group" aria-label="쇼케이스 작품 목록">
       ${items.map((item,i)=>{
         const vid=ytId(item.videoUrl);
-        const thumb=item.thumbnail||(vid?`https://i.ytimg.com/vi/${vid}/hqdefault.jpg`:'');
+        const thumb=showcaseThumbnail(item);
         return `<button class="eryn-gallery-item" type="button" data-gallery-index="${i}" aria-label="${i+1}번 작품, ${attr(item,'title')} 선택" aria-pressed="false">
-          <span class="eryn-gallery-thumb">${thumb?`<img loading="lazy" decoding="async" src="${esc(thumb)}" alt="" onerror="this.style.display='none'">`:''}</span>
+          <span class="eryn-gallery-thumb">${thumb?`<img loading="lazy" decoding="async" src="${esc(thumb)}" alt=""${youtubeThumbAttrs(item)}>`:''}</span>
           <span class="eryn-gallery-item-text"><span class="eryn-gallery-item-num">${String(i+1).padStart(2,'0')}</span><span class="eryn-gallery-item-title">${attr(item,'title')}</span><span class="eryn-gallery-item-detail">${attr(item,'subtitle')}</span></span>
         </button>`;
       }).join('')}</div>
@@ -6740,9 +6822,9 @@ function renderShowcase(){
     const shouldAnimate=showcaseWasSelected&&nextIndex!==index;
     index=nextIndex;
     const item=items[index];const vid=ytId(item.videoUrl);
-    const thumb=item.thumbnail||(vid?`https://i.ytimg.com/vi/${vid}/hqdefault.jpg`:'');
+    const thumb=showcaseThumbnail(item);
     // Replacing the preview automatically stops the video from the previous work.
-    current.innerHTML=thumb?`<img src="${esc(thumb)}" alt="${attr(item,'title')} 영상 미리보기" onerror="this.style.display='none'">`:'';
+    current.innerHTML=thumb?`<img src="${esc(thumb)}" alt="${attr(item,'title')} 영상 미리보기"${youtubeThumbAttrs(item)}>`:'';
     title.textContent=item.title||'';
     subtitle.textContent=item.subtitle||'';
     credits.textContent=`ILLUST ${item.illust||'—'} · RIG ${item.rig||'ERYN'}`;
@@ -6979,7 +7061,7 @@ function renderSale(){
     const photo=imgs[salePhotoIndex];const sold=!!it.sold;
     const amount=Number(it.illustrationPrice||0)+Number(it.riggingPrice||0);
     const videoId=ytId(it.showcaseUrl||'');
-    const videoThumb=videoId?`https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`:'';
+    const videoThumb=videoId?`https://i.ytimg.com/vi/${videoId}/maxresdefault.jpg`:'';
     root.innerHTML=`<div class="eryn-premade-showroom">
       <div class="eryn-premade-layout">
         <div class="eryn-premade-media-pane">
@@ -6997,7 +7079,7 @@ function renderSale(){
             <div class="eryn-premade-video-top"><strong>LIVE2D SHOWCASE</strong><small>RIGGING BY ERYN</small></div>
             <div class="eryn-premade-video-screen">
               ${saleVideoPlaying&&videoId?`<iframe src="https://www.youtube-nocookie.com/embed/${esc(videoId)}?autoplay=1&rel=0&playsinline=1" title="${attr(it,'title')} 리깅 쇼케이스" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`:
-              `${videoThumb?`<img src="${esc(videoThumb)}" alt="${attr(it,'title')} 쇼케이스 썸네일" loading="lazy" onerror="this.style.visibility='hidden'">`:''}${videoId?`<button type="button" class="eryn-premade-play" data-showroom="play">▶ 영상 재생하기</button>`:'<div class="eryn-sale-empty">쇼케이스 영상 준비 중</div>'}`}
+              `${videoThumb?`<img src="${esc(videoThumb)}" alt="${attr(it,'title')} 쇼케이스 썸네일" loading="lazy" data-eryn-yt-id="${videoId}" data-eryn-yt-quality="0">`:''}${videoId?`<button type="button" class="eryn-premade-play" data-showroom="play">▶ 영상 재생하기</button>`:'<div class="eryn-sale-empty">쇼케이스 영상 준비 중</div>'}`}
             </div>
           </div>
         </div>
