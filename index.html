@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8"/>
 <!-- Opt in for modern browser intrinsic iframe sizing (progressive enhancement). -->
-<meta name="responsive-embedded-sizing" content="allow-origins=https://artmug.kr https://www.artmug.kr"/>
+<meta name="responsive-embedded-sizing" content="allow-origins=*"/>
 <title>Eryn - Live2D 리거 포트폴리오</title>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&amp;family=Outfit:wght@500;700;800&amp;display=swap" rel="stylesheet"/>
@@ -7936,6 +7936,8 @@ renderHero();renderShowcase();renderSamples();renderSale();renderPricing();rende
   if(typeof ResizeObserver==='function'){
     new ResizeObserver(sendSize).observe(document.body);
   }
+  document.addEventListener('toggle',sendSize,true);
+  document.addEventListener('load',sendSize,true);
   window.addEventListener('load',sendSize);
   window.addEventListener('resize',sendSize,{passive:true});
   document.fonts?.ready?.then(sendSize).catch(()=>{});
