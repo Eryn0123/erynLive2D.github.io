@@ -6,7 +6,7 @@
   },
   "heroVideo": {
     "_설명": "첫 화면 오른쪽에서 자동 재생되는 대표 영상입니다. src만 바꾸면 됩니다. 빈칸이면 자유 움직임 첫 번째 샘플을 사용합니다.",
-    "src": "images/free_move/fm1.mp4",
+    "src": "images/free_move/fm7.mp4",
     "alt": "자유 움직임 대표 영상",
     "poster": ""
   },
@@ -18,7 +18,7 @@
     "tags": [
       "#말랑한 리깅",
       "#자연스러운 움직임",
-      "#빠르고 꼼꼼하게"
+      "#꼼꼼한 디테일"
     ],
     "socialLinks": {
       "twitter": "#",
@@ -39,7 +39,7 @@
   "slots": {
     "_설명": "첫 화면 안내사항과 오른쪽 작업 슬롯. type은 empty(빈 슬롯), fullm(예약 완료)로 적습니다.",
     "enabled": true,
-    "notice": "현재 예약 가능한 1월 작업부터 3개월치 일정을 안내해드리며, 그 이후 작업도 문의가능합니다.",
+    "notice": "현재 예약 가능한 작업부터 3개월치 일정을 안내해드리며, 그 이후 작업도 문의가능합니다.",
     "slotNotices": [
       "PSD 파일을 첨부해주시면 빠른 견적 확인이 가능하며, 해당 신청을 우선으로 진행합니다.",
       "작업자의 사전 동의 없이 파일을 역복원하거나 추출, 2차 수정 및 유포하는 행위는 일절 허용하지 않습니다.",
@@ -66,8 +66,8 @@
         "status": "available",
         "slots": [
           {
-            "type": "empty",
-            "label": "빈 슬롯"
+            "type": "fullm",
+            "label": "예약 완료"
           },
           {
             "type": "empty",
@@ -244,32 +244,32 @@
       "description": "지금까지 작업한 모델의 자유 움직임입니다.",
       "samples": [
         {
-          "src": "images/free_move/fm1.mp4",
+          "src": "images/free_move/fm7.mp4",
           "alt": "자유 움직임 샘플 1",
           "caption": ""
         },
         {
-          "src": "images/free_move/fm2.mp4",
+          "src": "images/free_move/fm1.mp4",
           "alt": "자유 움직임 샘플 2",
           "caption": ""
         },
         {
-          "src": "images/free_move/fm3.mp4",
+          "src": "images/free_move/fm2.mp4",
           "alt": "자유 움직임 샘플 3",
           "caption": ""
         },
         {
-          "src": "images/free_move/fm4.mp4",
+          "src": "images/free_move/fm3.mp4",
           "alt": "자유 움직임 샘플 4",
           "caption": ""
         },
         {
-          "src": "images/free_move/fm5.mp4",
+          "src": "images/free_move/fm4.mp4",
           "alt": "자유 움직임 샘플 5",
           "caption": ""
         },
         {
-          "src": "images/free_move/fm6.mp4",
+          "src": "images/free_move/fm5.mp4",
           "alt": "자유 움직임 샘플 6",
           "caption": ""
         }
@@ -277,22 +277,32 @@
     },
     {
       "id": "face",
-      "label": "얼굴 표정",
-      "description": "ios페이셜 & VBridger가 적용된 다양한 얼굴 표정 움직임입니다.",
+      "label": "얼굴 디테일",
+      "description": "ios페이셜 & VBridger가 적용된 디테일한 얼굴 움직임입니다.",
       "samples": [
         {
-          "src": "images/face_detail/fd1.mp4",
+          "src": "images/face_detail/fd4.mp4",
           "alt": "얼굴 표정 샘플 1",
           "caption": ""
         },
         {
-          "src": "images/face_detail/fd2.mp4",
+          "src": "images/face_detail/fd1.mp4",
           "alt": "얼굴 표정 샘플 2",
           "caption": ""
         },
         {
-          "src": "images/face_detail/fd3.mp4",
+          "src": "images/face_detail/fd2.mp4",
           "alt": "얼굴 표정 샘플 3",
+          "caption": ""
+        },
+        {
+          "src": "images/face_detail/fd3.mp4",
+          "alt": "얼굴 표정 샘플 4",
+          "caption": ""
+        },
+        {
+          "src": "images/face_detail/fd5.mp4",
+          "alt": "안경 움직임",
           "caption": ""
         }
       ]
@@ -302,6 +312,11 @@
       "label": "물리 디테일",
       "description": "움직임에 따라 자연스럽게 반응하는 물리 디테일입니다.",
       "samples": [
+        {
+          "src": "images/clothes_detail/cd4.mp4",
+          "alt": "옷 상세 움직임 샘플 1",
+          "caption": "리본&치마 움직임"
+        },
         {
           "src": "images/clothes_detail/cd1.mp4",
           "alt": "옷 상세 움직임 샘플 1",
@@ -313,9 +328,9 @@
           "caption": "옷 악세서리 움직임"
         },
         {
-          "src": "images/clothes_detail/cd3.mp4",
-          "alt": "옷 상세 움직임 샘플 3",
-          "caption": "리본&치마 움직임"
+          "src": "images/clothes_detail/cd5.mp4",
+          "alt": "게임 패드 움직임",
+          "caption": "게임 패드 움직임"
         }
       ]
     },
@@ -564,12 +579,12 @@
       {
         "id": "outfit_simple",
         "name": "의상 [단순] 추가",
-        "price": 120000
+        "price": 150000
       },
       {
         "id": "outfit_complex",
         "name": "의상 [복잡] 추가",
-        "price": 160000
+        "price": 180000
       }
     ],
     "expressionPose": [
@@ -586,7 +601,7 @@
       {
         "id": "kazikoi",
         "name": "가치코이 (앞으로 내밀기)",
-        "price": 40000
+        "price": 80000
       },
       {
         "id": "chibi",
@@ -603,7 +618,7 @@
       {
         "id": "tongue",
         "name": "혀 메롱",
-        "price": 10000
+        "price": 20000
       },
       {
         "id": "mouth_x",
