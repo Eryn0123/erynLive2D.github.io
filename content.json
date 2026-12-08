@@ -767,6 +767,14 @@
       ]
     }
   ],
+  "processStats": {
+    "_설명": "작업 과정 > WORKFLOW 카드 오른쪽 숫자 설정입니다. minDays/maxDays는 작업 기간의 시작/끝 일수(예: 18~20일), reviewCount는 컨펌 횟수(예: 2회)입니다. 두 일수가 같으면 하나의 숫자로 표시됩니다. durationNote/reviewNote는 숫자 아래의 작은 안내 문구입니다.",
+    "minDays": 18,
+    "maxDays": 20,
+    "reviewCount": 2,
+    "durationNote": "결제 확인 후 작업 시작부터",
+    "reviewNote": "수정 사항 확인"
+  },
   "workProcess": [
     {
       "step": 1,
