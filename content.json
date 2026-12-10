@@ -433,6 +433,15 @@
       "bonus": "감정 표정 파츠 총 5개",
       "link": "https://artmug.kr/index.php?channel=view&uid=53653",
       "image": "images/collab/cooing.png"
+    },
+    {
+      "initial": "한치",
+      "name": "한치님",
+      "discount": "일러스트 / 리깅 각 5만원 할인",
+      "discountPrice": 50000,
+      "bonus": "",
+      "link": "https://artmug.kr/index.php?channel=view&uid=59475",
+      "image": ""
     }
   ],
   "baseOptions": {
