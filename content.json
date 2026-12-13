@@ -428,8 +428,8 @@
     {
       "initial": "Cooing",
       "name": "cooing님",
-      "discount": "일러스트 / 리깅 각 5만원 할인",
-      "discountPrice": 50000,
+      "discount": "상호 10만원 할인",
+      "discountPrice": 100000,
       "bonus": "감정 표정 파츠 총 5개",
       "link": "https://artmug.kr/index.php?channel=view&uid=53653",
       "image": "images/collab/cooing.png"
