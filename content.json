@@ -48,20 +48,6 @@
     ],
     "months": [
       {
-        "month": "2027-01",
-        "status": "available",
-        "slots": [
-          {
-            "type": "fullm",
-            "label": "예약 완료"
-          },
-          {
-            "type": "fullm",
-            "label": "예약 완료"
-          }
-        ]
-      },
-      {
         "month": "2027-02",
         "status": "available",
         "slots": [
@@ -82,6 +68,16 @@
           {
             "type": "fullm",
             "label": "예약 완료"
+          }
+        ]
+      },
+      {
+        "month": "2027-04",
+        "status": "available",
+        "slots": [
+          {
+            "type": "empty",
+            "label": "빈 슬롯"
           },
           {
             "type": "empty",
