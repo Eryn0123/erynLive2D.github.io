@@ -6854,6 +6854,154 @@ html {
   #slots .eryn-schedule-notice p{font-size:12.5px;}
 }
 
+
+/* ==============================================================
+   2026-12-24 — EVENT & SCHEDULE: unified three-panel visual system
+   One shared surface for event, reservation status, and price notice.
+   Existing content, JSON logic, grid layouts, and responsive behavior
+   are unchanged.
+   ============================================================== */
+#slots {
+  --eryn-schedule-panel-border: #ddd5ed;
+  --eryn-schedule-panel-bg: linear-gradient(112deg,#fbfaff 0%,#f7f4fd 54%,#f1f0fb 100%);
+  --eryn-schedule-panel-shadow: 0 12px 29px rgba(100,83,151,.075), inset 0 1px 0 rgba(255,255,255,.95);
+  --eryn-schedule-star-color: #ac99d4;
+}
+/* Keep the boxes identical: border / radius / background / shadow / padding. */
+#slots #eryn-event,
+#slots #eryn-event.is-active,
+#slots #eryn-event.is-ended,
+#slots #eryn-slots-wrap,
+#slots #eryn-schedule-notice {
+  border: 1px solid var(--eryn-schedule-panel-border)!important;
+  border-radius: 23px!important;
+  outline: none!important;
+  background: var(--eryn-schedule-panel-bg)!important;
+  box-shadow: var(--eryn-schedule-panel-shadow)!important;
+  padding: 26px 28px!important;
+  color: #55476f;
+}
+#slots #eryn-slots-wrap { margin-top: 18px!important; }
+#slots #eryn-schedule-notice {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  margin-top: 18px!important;
+  align-items: flex-start;
+  gap: 18px;
+}
+/* No stitched accents or stripe on these unified outer cards. */
+#slots #eryn-event::before,
+#slots #eryn-slots-wrap::before,
+#slots #eryn-schedule-notice::before { content:none!important; display:none!important; }
+/* Uniform little sparkle on the top-right corner of each outer card. */
+#slots #eryn-event::after,
+#slots #eryn-slots-wrap::after,
+#slots #eryn-schedule-notice::after {
+  content:'✦'!important;
+  display:block!important;
+  position:absolute!important;
+  right:20px!important;
+  top:17px!important;
+  left:auto!important;
+  width:auto!important;
+  height:auto!important;
+  font-size:16px!important;
+  line-height:1!important;
+  color:var(--eryn-schedule-star-color)!important;
+  opacity:.76!important;
+  text-shadow:none!important;
+  pointer-events:none!important;
+}
+/* Heading sparkle: same size as the panel sparkles, instead of oversized. */
+#slots .eryn-stardust-divider > span:first-child,
+#slots .eryn-stardust-divider > span:last-child {
+  font-size:16px!important;
+  line-height:1!important;
+  color:var(--eryn-schedule-star-color)!important;
+  opacity:.95!important;
+  text-shadow:none!important;
+}
+/* The announcement keeps its icon but uses the same restrained palette. */
+#slots .eryn-schedule-notice-mark {
+  background:rgba(230,224,246,.7)!important;
+  border:1px solid #ddd5ed;
+  box-shadow:none!important;
+}
+@media(max-width:720px){
+  #slots #eryn-event,
+  #slots #eryn-event.is-active,
+  #slots #eryn-event.is-ended,
+  #slots #eryn-slots-wrap,
+  #slots #eryn-schedule-notice {
+    border-radius:20px!important;
+    padding:21px 18px!important;
+  }
+  #slots #eryn-event::after,
+  #slots #eryn-slots-wrap::after,
+  #slots #eryn-schedule-notice::after {
+    top:14px!important;right:15px!important;font-size:15px!important;
+  }
+  #slots .eryn-stardust-divider > span:first-child,
+  #slots .eryn-stardust-divider > span:last-child {font-size:15px!important;}
+  #slots #eryn-schedule-notice {gap:12px;}
+}
+
+
+
+/* 2026-12-24 — Same small heading style for EVENT / WORK SCHEDULE / PRICE NOTICE.
+   Keep all titles, text, badges, and data bindings unchanged. */
+#slots #eryn-event .event-kicker,
+#slots #eryn-slots-wrap .slots-intro .eb,
+#slots #eryn-schedule-notice .eryn-schedule-notice-label {
+  display:inline-flex!important;
+  align-items:center!important;
+  gap:9px!important;
+  margin:0!important;
+  padding:0!important;
+  color:#8573b6!important;
+  font:800 10px/1.4 'Outfit','Paperlogy',sans-serif!important;
+  letter-spacing:.15em!important;
+  text-transform:uppercase;
+  white-space:nowrap;
+}
+#slots #eryn-event .event-kicker::before,
+#slots #eryn-slots-wrap .slots-intro .eb::before,
+#slots #eryn-schedule-notice .eryn-schedule-notice-label::before {
+  content:'✦'!important;
+  display:inline-block!important;
+  margin:0!important;
+  font:400 9px/1 'Outfit','Paperlogy',sans-serif!important;
+  letter-spacing:0!important;
+  color:#ae9ad7!important;
+  opacity:.95!important;
+  vertical-align:middle!important;
+}
+/* The old boxed icon made the third heading start farther to the right.
+   The same inline star is now used in all three headings instead. */
+#slots #eryn-schedule-notice .eryn-schedule-notice-mark {
+  display:none!important;
+}
+#slots #eryn-schedule-notice .eryn-schedule-notice-top {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+  margin:0 0 9px;
+}
+#slots #eryn-schedule-notice .eryn-schedule-notice-body {
+  width:100%;
+  min-width:0;
+}
+@media(max-width:720px){
+  #slots #eryn-event .event-kicker,
+  #slots #eryn-slots-wrap .slots-intro .eb,
+  #slots #eryn-schedule-notice .eryn-schedule-notice-label {
+    font-size:9.5px!important;
+    gap:8px!important;
+  }
+}
+
 </style>
 </head>
 <body>
